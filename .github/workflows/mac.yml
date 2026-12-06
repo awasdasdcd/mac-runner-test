@@ -2,7 +2,14 @@ name: mac
 on:
   workflow_dispatch:
 jobs:
-  m:
-    runs-on: macos-14
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-13, macos-15, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - run: xcodebuild -version
+      - run: |
+          echo "runner=${{ matrix.os }}"
+          uname -m
+          xcodebuild -version
